@@ -1085,3 +1085,134 @@ textarea.input {
         border-bottom: 1px solid var(--color-outline-variant);
     }
 }
+
+/* =========================================================
+   Correcciones de tamaño
+   ========================================================= */
+
+/* El contenido puede encogerse y no empuja la página a lo ancho */
+.content {
+    min-width: 0;
+}
+
+/* ---------- Tablas ---------- */
+
+.tabla th,
+.tabla td {
+    padding: 10px 12px;
+    font-size: 14px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+
+.tabla th {
+    font-size: 11px;
+    letter-spacing: 0.02em;
+}
+
+.tabla.tabla--pacientes th,
+.tabla.tabla--pacientes td {
+    padding: 10px 8px;
+}
+
+.tabla .tabla__acciones {
+    flex-wrap: wrap;
+}
+
+.tabla .icon-btn {
+    width: 32px;
+    height: 32px;
+}
+
+/* ---------- Ventana de añadir paciente ---------- */
+
+.modal {
+    padding: 24px 16px;
+}
+
+.modal__contenido {
+    max-width: 640px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    margin: auto 0;
+    padding: 20px 24px;
+}
+
+.modal__contenido h2 {
+    margin-bottom: 14px;
+    font-size: 20px;
+}
+
+/* Campos en dos columnas */
+.modal__contenido form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+}
+
+.modal__contenido form > :not(.campo) {
+    grid-column: 1 / -1;
+}
+
+.modal .campo {
+    margin-bottom: 12px;
+    gap: 4px;
+    min-width: 0;
+}
+
+.modal .campo label {
+    font-size: 12px;
+}
+
+.modal .input {
+    height: 38px;
+    padding: 8px 12px;
+    font-size: 15px;
+}
+
+.modal textarea.input {
+    height: auto;
+    resize: vertical;
+}
+
+.modal__acciones {
+    margin-top: 12px;
+}
+
+/* ---------- Pantallas estrechas ---------- */
+
+@media (max-width: 900px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .tabla.tabla--pacientes {
+        min-width: 700px;
+    }
+}
+
+@media (max-width: 560px) {
+    .modal__contenido form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Clientes: mostrar toda la información */
+.content {
+    max-width: none;
+    min-width: 0;
+}
+
+.tabla.tabla--pacientes {
+    table-layout: auto;
+}
+
+.tabla.tabla--pacientes th:nth-child(n),
+.tabla.tabla--pacientes td:nth-child(n) {
+    width: auto;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+}
